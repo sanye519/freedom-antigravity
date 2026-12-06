@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<title>Freedom Antigravity</title>
+<link rel="dns-prefetch" href="https://gemini.google.com">
+<link rel="preconnect" href="https://gemini.google.com" crossorigin>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon.png?v=3">
+<link rel="shortcut icon" href="/favicon.ico?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261205-v223">
+<link rel="stylesheet" href="/dsh.css?v=20261206-v236">
+</head>
+<body>
+<div id="authGate" class="auth-gate" hidden>
+  <div class="gate-grain" aria-hidden="true"></div>
+  <button type="button" id="authModeBtn" class="gate-mode-btn" title="切换黑白外观" aria-label="切换黑白外观"></button>
+  <section class="auth-card" id="authCard" role="dialog" aria-modal="true" aria-label="身份鉴权登录">
+    <div class="auth-emblem" aria-hidden="true">
+      <span class="auth-arc a1"></span>
+      <span class="auth-arc a2"></span>
+      <span class="auth-core"></span>
+    </div>
+    <h1 class="auth-title"><span class="wh-main">Freedom</span> <span class="wh-tag">Antigravity</span></h1>
+    <form id="authForm" class="auth-form" autocomplete="off">
+      <div class="auth-input-wrap" id="authInputWrap">
+        <input id="authPasscodeInput" class="auth-input" type="password" placeholder="访问口令" autocomplete="current-password" spellcheck="false" aria-label="访问口令" />
+        <button type="button" id="authEyeBtn" class="auth-eye-btn" title="显示或隐藏口令" aria-label="显示口令" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        </button>
+      </div>
+      <div id="authError" class="auth-error" hidden></div>
+      <button type="submit" id="authSubmitBtn" class="auth-submit">
+        <span class="auth-submit-txt">解锁</span>
+      </button>
+    </form>
+  </section>
+</div>
+
+<div id="onboardGate" class="onboard-gate" hidden>
+  <div class="gate-grain" aria-hidden="true"></div>
+  <button type="button" id="obModeQuickBtn" class="gate-mode-btn" title="切换黑白外观" aria-label="切换黑白外观"></button>
+  <section class="onboard-card" id="onboardCard" role="dialog" aria-modal="true" aria-label="选择重力模式">
+    <div class="ob-head">
+      <h2 class="ob-title">选择重力模式</h2>
+    </div>
+    <div class="ob-columns">
+      <div class="ob-col ob-col-theme">
+        <div class="ob-sec-label">动态画布</div>
+        <div class="ob-theme-rail" id="obLivingGrid"></div>
+      </div>
+      <div class="ob-divider" aria-hidden="true"></div>
+      <div class="ob-col ob-col-mode">
+        <div class="ob-sec-label">外观</div>
+        <div class="ob-mode-track" id="obAppearanceGrid"></div>
+      </div>
+      <div class="ob-divider" aria-hidden="true"></div>
+      <div class="ob-col ob-col-amb">
+        <div class="ob-sec-label">环境音</div>
+        <div class="ob-amb-rail" id="obAmbienceGrid"></div>
+      </div>
+    </div>
+    <div class="ob-foot">
+      <button type="button" id="obEnterBtn" class="auth-submit ob-enter-btn">开启自由反重力</button>
+    </div>
+  </section>
+</div>
+
+<div id="bootSplash" class="boot-splash" hidden aria-hidden="true">
+  <div class="gate-grain" aria-hidden="true"></div>
+  <div class="boot-stage">
+    <div class="boot-orbit">
+      <span class="boot-wave"></span>
+      <span class="boot-arc a1"></span>
+      <span class="boot-arc a2"></span>
+      <span class="boot-core"></span>
+    </div>
+    <div class="boot-wordmark"><span class="wh-main">Freedom</span> <span class="wh-tag">Antigravity</span></div>
+  </div>
+</div>
+
+<div class="app collapsed" id="app">
+  <div class="page-drop-overlay" id="pageDropOverlay" hidden aria-hidden="true">
+    <div class="page-drop-card">
+      <div class="page-drop-ico" id="pageDropIco"></div>
+      <div class="page-drop-title">松开鼠标，自动添加到输入框</div>
+      <div class="page-drop-sub">支持图片、压缩包（ZIP / RAR / 7Z）、文档、代码及任意文件</div>
+    </div>
+  </div>
+  <div class="side-backdrop" id="sideBackdrop"></div>
+  <aside class="side" id="side">
+    <div class="brand">
+      <span class="brand-gemini" id="brandGemini" title="Freedom Antigravity"></span>
+    </div>
+
+    <div id="pinnedWrap" class="side-sec" hidden>
+      <div class="side-label"><span id="pinnedLabel">置顶</span></div>
+      <div id="pinnedList" class="sessions-pinned"></div>
+    </div>
+
+    <div id="sideSplitResizer" class="side-split-resizer" hidden title="拖拽调节置顶与工作区高度（双击重置）"></div>
+
+    <div class="side-label">
+      <span id="wsLabel">工作区</span>
+      <span class="grow"></span>
+      <div class="side-label-acts">
+        <button type="button" class="side-pill-btn" id="new" title="新建会话"></button>
+        <button type="button" class="side-pill-btn" id="projAddBtn" title="打开或添加本地项目"></button>
+      </div>
+    </div>
+    <script id="workspaceBootstrap" type="application/json">{}</script>
+    <div id="sessions" class="sessions"></div>
+    <script>
+    /* Paint workspace headings, cached sessions, and sidebar geometry with the HTML before scripts load. */
+    (() => {
+      const box = document.getElementById('sessions');
+      const pinnedWrap = document.getElementById('pinnedWrap');
+      const pinnedList = document.getElementById('pinnedList');
+      const splitResizer = document.getElementById('sideSplitResizer');
+      const side = document.getElementById('side');
+      const appEl = document.getElementById('app');
+      const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; } };
+      const uiPrefs = read('agy.ui.v1');
+      if (appEl) {
+        appEl.dataset.sidebarAutohide = uiPrefs.sidebarAutoHide === false ? '0' : '1';
+      }
+      if (appEl && uiPrefs.sidebarAutoHide === false && window.innerWidth > 860) {
+        appEl.classList.remove('collapsed');
+      }
+      if (side) {
+        const rawW = Number(uiPrefs.sidebarWidth);
+        const sideW = Math.max(85, Math.min(480, Math.round(rawW || 256)));
+        document.documentElement.style.setProperty('--side-w', sideW + 'px');
+        side.classList.toggle('is-narrow', sideW < 170);
+        side.classList.toggle('is-ultra-narrow', sideW < 125);
+      }
+      if (pinnedList) {
+        const ph = Number(uiPrefs.pinnedHeight);
+        if (Number.isFinite(ph) && ph > 0) {
+          const maxH = Math.max(88, Math.round(window.innerHeight - 16 - 220));
+          const clamped = Math.max(44, Math.min(maxH, Math.round(ph)));
+          pinnedList.style.setProperty('--pinned-h', clamped + 'px');
+          pinnedList.classList.add('is-custom-height');
+        }
+      }
+      const defRightW = Math.max(280, Math.round(window.innerWidth / 3));
+      const minRightW = Math.max(120, Math.round(defRightW / 3));
+      const maxRightW = Math.max(320, Math.round(window.innerWidth * 0.6));
+      const rightW = Math.max(minRightW, Math.min(maxRightW, Math.round(Number(uiPrefs.rightWidth) || defRightW)));
+      document.documentElement.style.setProperty('--right-w', rightW + 'px');
+      let seed = {};
+      try { seed = JSON.parse(document.getElementById('workspaceBootstrap').textContent || '{}'); } catch { /* ignore */ }
+      const cached = read('agy.workspaceSnapshot.v1');
+      /* The running local server may still serve the static shell. A tiny same-origin
+         synchronous read keeps even a cache-less first paint complete; later visits
+         use the cache and do not make these requests. */
+      const isAuthLocked = document.body?.dataset?.authLocked === '1';
+      if (!isAuthLocked && (!Array.isArray(cached.workspaces) || !cached.workspaces.length)) {
+        if (!seed.cwd && !(seed.workspaces || []).length) {
+          const readLocal = (url) => {
+            try {
+              const request = new XMLHttpRequest();
+              request.open('GET', url, false);
+              request.send(null);
+              return request.status >= 200 && request.status < 300 ? JSON.parse(request.responseText || '{}') : {};
+            } catch { return {}; }
+          };
+          const settings = readLocal('/api/settings').settings || {};
+          const history = readLocal('/api/sessions').data || [];
+          seed = {
+            cwd: settings.cwd || '',
+            workspaces: [...(settings.workspaces || []), ...history.map((item) => item.cwd)],
+            workspaceNames: settings.workspaceNames || {},
+            hiddenWorkspaces: settings.hiddenWorkspaces || [],
+            sessions: history,
+          };
+        }
+      }
+      const hasCached = Array.isArray(cached.workspaces) && cached.workspaces.length > 0;
+      const norm = (p) => String(p || '').trim().replace(/[\\/]+$/, '').replace(/\//g, '\\').toLowerCase();
+      const visible = hasCached ? cached : seed;
+      const hidden = new Set((visible.hiddenWorkspaces || []).map(norm));
+      const names = { ...(seed.workspaceNames || {}), ...(cached.workspaceNames || {}) };
+      const cachedSessions = Array.isArray(cached.sessions) && cached.sessions.length
+        ? cached.sessions
+        : (Array.isArray(seed.sessions) ? seed.sessions : []);
+      const paths = [];
+      const keys = new Set();
+      const add = (value) => {
+        const cwd = String(value || '').trim();
+        const key = norm(cwd);
+        if (!cwd || !key || hidden.has(key) || keys.has(key)) return;
+        keys.add(key);
+        paths.push({ cwd, key });
+      };
+      add(visible.cwd || seed.cwd);
+      for (const cwd of (visible.workspaces || [])) add(cwd);
+      for (const s of cachedSessions) add(s?.cwd);
+      window.__workspaceBootstrapData = {
+        cwd: visible.cwd || seed.cwd || paths[0]?.cwd || '',
+        workspaces: paths.map((item) => item.cwd),
+        workspaceNames: names,
+        hiddenWorkspaces: [...hidden],
+      };
+      if (!paths.length && !cachedSessions.length) return;
+      const activeSid = (() => { try { return localStorage.getItem('agy.activeSid.v1') || ''; } catch { return ''; } })();
+      const collapsed = new Set(read('agy.collapsedProjects.v1').ids || []);
+      const folderPath = 'M18.3623 9.99976L18.209 8.48999C18.2031 8.43161 18.2004 8.37289 18.2002 8.31421C18.1988 8.31196 18.1956 8.30842 18.1904 8.30347C18.1718 8.28559 18.1302 8.26245 18.0713 8.26245H11C10.261 8.26245 9.59753 7.81016 9.32617 7.1228L8.9082 6.06421C8.88101 5.9953 8.85737 5.92501 8.83887 5.85327C8.83778 5.85099 8.833 5.84268 8.81836 5.83179C8.79454 5.81475 8.7549 5.79939 8.70605 5.80054H3.92871C3.86986 5.80054 3.82825 5.82368 3.80957 5.84155C3.80816 5.8429 3.80675 5.84428 3.80566 5.84546L4.47559 14.0955L3.62109 17.5154L5.12109 11.5154C5.34367 10.6251 6.1438 9.99977 7.06152 9.99976H18.3623ZM7.06152 11.7996C6.96976 11.7996 6.88944 11.8629 6.86719 11.9519L5.36719 17.9519C5.33598 18.078 5.43158 18.1999 5.56152 18.2H19.4385C19.5302 18.1999 19.6106 18.1376 19.6328 18.0486L21.1328 12.0486C21.1644 11.9224 21.0686 11.7996 20.9385 11.7996H7.06152ZM20.9385 9.99976C22.2396 9.99977 23.1945 11.2228 22.8789 12.4851L21.3789 18.4851C21.1563 19.3754 20.3562 19.9997 19.4385 19.9998H4.92871C4.41722 19.9998 3.92613 19.8059 3.56445 19.4597C3.20281 19.1135 3.00004 18.6436 3 18.1541L2 5.84644C2.00006 5.35711 2.20311 4.88786 2.56445 4.54175C2.92613 4.19554 3.41722 4.00073 3.92871 4.00073H8.66406C9.10133 3.99051 9.5296 4.1225 9.87793 4.37573C10.2285 4.63118 10.4767 4.99457 10.582 5.40405L11 6.46167H18.0713C18.5828 6.46167 19.0739 6.65648 19.4355 7.00269C19.7971 7.34888 20 7.81883 20 8.30835L20.1719 9.99976H20.9385Z';
+      const plusPath = 'M12.0684 2.03418C12.5654 2.03421 12.9687 2.43755 12.9688 2.93457V11.0996H21.0654C21.5625 11.0996 21.9658 11.503 21.9658 12C21.9658 12.497 21.5625 12.9004 21.0654 12.9004H12.9688V21.0654C12.9687 21.5624 12.5654 21.9658 12.0684 21.9658C11.5713 21.9658 11.168 21.5625 11.168 21.0654V12.9004H2.93457C2.43751 12.9004 2.03418 12.4971 2.03418 12C2.03418 11.5029 2.43751 11.0996 2.93457 11.0996H11.168V2.93457C11.168 2.43753 11.5713 2.03418 12.0684 2.03418Z';
+      const icon = (path) => `<span class="kicon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="${path}" fill="currentColor"></path></svg></span>`;
+      const fmtRel = (ts) => {
+        const t = Number(ts);
+        if (!Number.isFinite(t) || t <= 0) return '';
+        const diffSec = Math.max(0, Math.floor((Date.now() - t) / 1000));
+        if (diffSec < 60) return '刚刚';
+        const m = Math.floor(diffSec / 60);
+        if (m < 60) return m + 'm';
+        const h = Math.floor(m / 60);
+        if (h < 24) return h + 'h';
+        const d = Math.floor(h / 24);
+        return d < 30 ? (d + 'd') : (Math.floor(d / 30) + 'mo');
+      };
+      const baseName = (p) => {
+        const clean = String(p || '').replace(/[\\/]+$/, '');
+        if (!clean) return '工作区';
+        const idx = Math.max(clean.lastIndexOf('/'), clean.lastIndexOf('\\'));
+        return idx >= 0 ? (clean.slice(idx + 1) || clean) : clean;
+      };
+      const makeEmojiNode = (s, title) => {
+        const sp = document.createElement('span');
+        if (s.emoji) {
+          sp.className = 's-emoji';
+          sp.textContent = s.emoji;
+        } else {
+          sp.className = 's-emoji s-emoji-fallback';
+          sp.textContent = Array.from(String(title || '新会话').trim())[0] || '💬';
+        }
+        return sp;
+      };
+      const makeBadge = (s) => {
+        const sp = document.createElement('span');
+        if (s.awaitingKind === 'answer' || s.awaitingKind === 'approve') {
+          sp.className = 's-wait-pill';
+          sp.textContent = s.awaitingKind === 'approve' ? '待审批' : '待回答';
+        } else {
+          sp.className = 's-time';
+          sp.textContent = fmtRel(s.updatedAt || s.createdAt);
+        }
+        return sp;
+      };
+
+      const pinnedItems = cachedSessions.filter((s) => s && s.pinned);
+      if (pinnedWrap && pinnedList) {
+        pinnedWrap.hidden = pinnedItems.length === 0;
+        if (splitResizer) splitResizer.hidden = pinnedItems.length === 0;
+        if (pinnedItems.length) {
+          const pinFrag = document.createDocumentFragment();
+          pinnedItems.forEach((s, idx) => {
+            const title = s.title || '新会话';
+            const card = document.createElement('div');
+            card.className = 'pin-card' + (s.id === activeSid ? ' on' : '');
+            card.title = title;
+            const top = document.createElement('div');
+            top.className = 'pin-top';
+            const idxEl = document.createElement('span');
+            idxEl.className = 'pin-idx';
+            idxEl.textContent = String(idx + 1);
+            const titleEl = document.createElement('span');
+            titleEl.className = 's-title';
+            titleEl.textContent = title;
+            top.append(idxEl, makeEmojiNode(s, title));
+            if (s.unread) {
+              const u = document.createElement('span');
+              u.className = 's-unread';
+              top.appendChild(u);
+            }
+            top.append(titleEl, makeBadge(s));
+            const sub = document.createElement('div');
+            sub.className = 'pin-sub';
+            sub.innerHTML = icon(folderPath);
+            const subTxt = document.createElement('span');
+            subTxt.textContent = baseName(s.cwd);
+            sub.appendChild(subTxt);
+            card.append(top, sub);
+            pinFrag.appendChild(card);
+          });
+          pinnedList.replaceChildren(pinFrag);
+        }
+      }
+
+      const byWs = new Map();
+      for (const { key } of paths) byWs.set(key, { all: [], unpinned: [] });
+      for (const s of cachedSessions) {
+        const entry = byWs.get(norm(s?.cwd));
+        if (!entry) continue;
+        entry.all.push(s);
+        if (!s.pinned) entry.unpinned.push(s);
+      }
+
+      const fragment = document.createDocumentFragment();
+      for (const { cwd, key } of paths) {
+        const name = names[key] || baseName(cwd) || '工作区';
+        const group = document.createElement('div');
+        group.className = 'proj-group' + (collapsed.has(key) || collapsed.has(cwd) ? ' collapsed' : '');
+        group.dataset.wsKey = key;
+        const head = document.createElement('div');
+        head.className = 'proj-hd';
+        head.title = cwd;
+        const folder = document.createElement('span');
+        folder.className = 'p-ico';
+        folder.innerHTML = icon(folderPath);
+        const label = document.createElement('span');
+        label.className = 'p-name';
+        label.textContent = name;
+        const plus = document.createElement('button');
+        plus.className = 'p-act';
+        plus.type = 'button';
+        plus.title = `在「${name}」新建会话`;
+        plus.innerHTML = icon(plusPath);
+        plus.addEventListener('click', (event) => {
+          event.stopPropagation();
+          window.__pendingWorkspaceNew = cwd;
+        });
+        const body = document.createElement('div');
+        body.className = 'proj-body';
+        const entry = byWs.get(key) || { all: [], unpinned: [] };
+        if (entry.unpinned.length) {
+          for (const s of entry.unpinned) {
+            const title = s.title || '新会话';
+            const row = document.createElement('div');
+            row.className = 'session' + (s.id === activeSid ? ' on' : '');
+            row.title = title;
+            row.appendChild(makeEmojiNode(s, title));
+            if (s.unread) {
+              const u = document.createElement('span');
+              u.className = 's-unread';
+              row.appendChild(u);
+            }
+            if (s.done) {
+              const d = document.createElement('span');
+              d.className = 'done-dot';
+              d.textContent = '✓';
+              row.appendChild(d);
+            }
+            const tEl = document.createElement('span');
+            tEl.className = 's-title';
+            tEl.textContent = title;
+            row.append(tEl, makeBadge(s));
+            body.appendChild(row);
+          }
+        } else if (cachedSessions.length) {
+          const emp = document.createElement('div');
+          emp.className = 'proj-empty';
+          emp.textContent = entry.all.length > 0 ? `有 ${entry.all.length} 条对话被置顶` : '暂无对话';
+          body.appendChild(emp);
+        }
+        head.append(folder, label, plus);
+        group.append(head, body);
+        fragment.appendChild(group);
+      }
+      box.dataset.workspaceShell = '1';
+      box.replaceChildren(fragment);
+    })();
+    </script>
+
+    <div class="acct" id="acct">
+      <div class="acct-popover" id="acctPopover" hidden></div>
+      <button type="button" class="acct-ava-trigger" id="acctMenuBtn" title="点击打开账号菜单、升级套餐、真实用量与切换/退出账号" aria-expanded="false">
+        <div class="ava" id="ava">用</div>
+      </button>
+      <div class="acct-stack">
+        <span class="acct-name" id="acctName">用户</span>
+        <button type="button" class="acct-plan-chip" id="acctPlanBtn" title="正在读取当前账号套餐…" aria-live="polite">
+          <span id="acctPlan">AI Pro</span>
+        </button>
+      </div>
+      <button type="button" class="icon acct-set-btn" id="settingsBtn" title="设置"></button>
+    </div>
+  </aside>
+
+  <div id="sideResizer" class="side-resizer" title="拖拽调节侧栏宽度（双击重置）"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button type="button" class="topbar-side-btn" id="topbarSideBtn" title="打开会话侧边栏" aria-label="打开会话侧边栏" aria-controls="side">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <span class="grow"></span>
+      <div class="topbar-right-capsule">
+        <button type="button" class="icon topbar-right-btn topbar-gemini-btn" id="geminiChatToggle" title="打开 Gemini（Shift+T）" aria-label="打开 Gemini（Shift+T）" aria-expanded="false" aria-controls="geminiModal"></button>
+      </div>
+    </header>
+
+    <div class="workspace-split">
+      <div class="chat-col is-empty" id="chatCol">
+        <div id="goalBar" class="goal-bar" hidden></div>
+        <div id="convSearchBar" class="conv-search-bar" role="search" aria-label="搜索当前对话" hidden>
+          <div class="cs-row">
+            <span class="cs-ico" id="convSearchIco" aria-hidden="true"></span>
+            <input id="convSearchInput" class="cs-input" type="search" placeholder="搜索当前对话…" autocomplete="off" spellcheck="false" />
+            <span id="convSearchCount" class="cs-count" aria-live="polite"></span>
+            <button type="button" id="convSearchPrev" class="cs-btn" title="上一个 (Shift+Enter)" aria-label="上一个" disabled></button>
+            <button type="button" id="convSearchNext" class="cs-btn" title="下一个 (Enter)" aria-label="下一个" disabled></button>
+            <button type="button" id="convSearchClose" class="cs-btn cs-close" title="关闭 (Esc)" aria-label="关闭搜索"></button>
+          </div>
+          <div id="convSearchList" class="cs-list" hidden></div>
+        </div>
+        <aside class="conv-toc" id="convToc" hidden aria-label="对话历史大纲"></aside>
+        <div id="scroll" class="scroll">
+          <div id="welcome" class="welcome">
+            <h1 class="wtitle-hero"><span class="wh-main">Freedom</span> <span class="wh-tag">Antigravity</span></h1>
+          </div>
+          <div id="thread" class="thread hide"></div>
+        </div>
+
+        <div class="composer-stage" id="composerStage">
+          <div class="hero-top-bar" id="heroTopBar">
+            <button type="button" class="hero-ws-pill" id="heroWsBtn" title="切换工作区目录">
+              <span id="heroWsIco"></span>
+              <span id="heroWsName">工作区</span>
+              <span id="heroWsCar"></span>
+            </button>
+          </div>
+          <div id="queueBar" class="queue-bar" hidden></div>
+          <div id="bgAgentsBar" class="bg-agents-bar status-pills-row">
+            <div id="stepsDock" class="steps-dock" hidden></div>
+            <div id="statsLine" class="stats-line" hidden></div>
+            <div id="bgAgentsPopover" class="bg-agents-pop" role="dialog" aria-label="当前会话的子 Agent 调动记录" hidden></div>
+            <div class="usage-popover" id="usagePopover" hidden></div>
+            <button type="button" id="bgAgentsBtn" class="bg-agents-pill" aria-expanded="false" aria-controls="bgAgentsPopover" title="查看当前会话的全部子 Agent 调用与对话记录" hidden>
+              <span class="bga-ico" id="bgAgentsIco" aria-hidden="true"></span>
+              <span class="bga-dot" hidden></span>
+              <span class="bga-lbl">子代理</span>
+              <span id="bgAgentsCount" class="bga-count">0</span>
+            </button>
+            <div class="usage-fab-wrap seg-first seg-last" id="usageFabWrap" hidden>
+              <button type="button" class="usage-fab" id="usageFab" title="额度面板（Shift+E）" aria-expanded="false">
+                <span class="usage-fab-dot" id="usageFabDot" data-state="local"></span>
+                <span class="usage-fab-label" id="usageFabLabel"></span>
+              </button>
+            </div>
+          </div>
+          <div id="askDock" class="ask-dock" hidden></div>
+          <div class="composer-anchor">
+            <div class="composer-mascot-clip">
+              <div class="composer-mascot" id="composerMascot" aria-hidden="true"></div>
+            </div>
+            <div class="composer" id="composer">
+            <div id="quoteDock" class="quote-dock" hidden></div>
+            <div id="sessionRefDock" class="session-ref-dock" hidden></div>
+            <div id="attChips" class="att-chips media-rail" hidden></div>
+            <div id="workModeRow" class="wm-row" hidden></div>
+            <div id="input" class="composer-editor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="" spellcheck="false"></div>
+            <div id="slash" class="slash" hidden></div>
+            <div class="crow">
+              <div class="crow-left">
+                <input type="file" id="imgPicker" multiple hidden>
+                <button type="button" id="attachBtn" class="icon attach" title="添加"></button>
+                <button type="button" id="modeBtn" class="perm-pill" title="权限与执行模式"><span id="modeIco" class="perm-ico"></span><span id="modeLabel">默认</span></button>
+              </div>
+              <div class="crow-right">
+                <div id="ctxRingWrap" class="ctx-ring-wrap">
+                  <button type="button" id="ctxRingBtn" class="ctx-ring-btn" data-tip="使用 0 / 512k tokens (0%)" aria-label="上下文占用：0%" aria-expanded="false" aria-haspopup="dialog">
+                    <svg class="ctx-ring-svg" viewBox="0 0 24 24" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="ctxRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#c084fc"/>
+                          <stop offset="55%" stop-color="#9333ea"/>
+                          <stop offset="100%" stop-color="#6d28d9"/>
+                        </linearGradient>
+                      </defs>
+                      <circle class="ctx-ring-track" cx="12" cy="12" r="8.5" fill="none" stroke-width="2.6"/>
+                      <circle id="ctxRingThresh" class="ctx-ring-thresh" cx="12" cy="12" r="8.5" fill="none" stroke-width="2.8" stroke-dasharray="2.2 53.41" stroke-dashoffset="0" transform="rotate(-90 12 12)" hidden/>
+                      <circle id="ctxRingFill" class="ctx-ring-fill" cx="12" cy="12" r="8.5" fill="none" stroke="url(#ctxRingGrad)" stroke-width="2.6" stroke-linecap="round" transform="rotate(-90 12 12)" stroke-dasharray="53.41" stroke-dashoffset="53.41"/>
+                    </svg>
+                  </button>
+                </div>
+                <button type="button" id="modelBtn" class="model-pill" title="模型与思考强度"><span id="modelLogo" class="mp-logo"></span><span id="modelLabel">模型</span><span id="effortBadge" class="mp-effort"></span><span id="modelCaret" class="mp-caret"></span></button>
+                <button type="button" id="stop" class="stop-btn" title="中断生成" hidden></button>
+                <button type="button" id="send" class="send" title="发送"></button>
+              </div>
+            </div>
+          </div>
+          <div id="ctxPopover" class="ctx-popover" role="dialog" aria-label="上下文占用明细" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-panel" id="rightPanel" hidden>
+        <div id="rightResizer" class="right-resizer" title="拖拽调节右侧栏宽度（双击重置）"></div>
+        <button type="button" class="rp-edge-collapse" id="rpEdgeClose" title="收起右侧栏" aria-label="收起右侧栏">
+          <svg width="16" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.2 4.2 6.6 8 3.2 11.8"/>
+            <path d="M7.6 4.2 11 8 7.6 11.8"/>
+            <path d="M12 4.2 15.4 8 12 11.8"/>
+          </svg>
+        </button>
+        <header class="rp-tabs">
+          <div class="rp-tab-list" id="rpTabList"></div>
+          <span class="grow"></span>
+        </header>
+        <div class="rp-body" id="rpBody"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div id="geminiModal" class="gemini-modal" hidden>
+  <section class="gemini-modal-dialog" role="dialog" aria-modal="true" aria-label="Gemini" tabindex="-1">
+    <div id="geminiModalBody" class="gemini-modal-body"></div>
+  </section>
+</div>
+
+
+<div id="settings" class="settings" hidden>
+  <div class="set-wrap">
+    <aside class="set-nav" id="setNav">
+      <div class="set-search-wrap" id="setSearchWrap" role="search">
+        <svg class="set-search-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" class="set-input set-search-inp" id="setSearchInput" name="agy_settings_filter" placeholder="搜索设置…" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="搜索设置" />
+        <button type="button" class="set-search-clear" id="setSearchClear" title="清空搜索" aria-label="清空搜索" hidden>×</button>
+      </div>
+      <div class="set-nav-tabs" id="setNavTabs"></div>
+    </aside>
+    <section class="set-main">
+      <header class="set-h">
+        <span id="setTitle">设置</span>
+        <span class="grow"></span>
+        <button class="icon" id="setClose" title="关闭 (Esc)">×</button>
+      </header>
+      <div class="set-body" id="setBody"></div>
+    </section>
+  </div>
+</div>
+
+<div id="docPreviewModal" class="docprev-backdrop" hidden>
+  <div class="docprev-shell" role="dialog" aria-modal="true" aria-label="文档与表格预览">
+    <header class="docprev-head">
+      <span class="docprev-badge" id="docprevBadge">DOC</span>
+      <span class="docprev-title" id="docprevTitle">文档预览</span>
+      <span class="docprev-meta" id="docprevMeta"></span>
+      <span class="docprev-save-state" id="docprevSaveState" role="status" aria-live="polite"></span>
+      <span class="grow"></span>
+      <button type="button" class="modal-icon-btn" id="docprevClose" title="关闭 (Esc)">×</button>
+    </header>
+    <div class="docprev-tabs" id="docprevTabs" hidden></div>
+    <div class="docprev-body" id="docprevBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<script>
+try {
+  var u = JSON.parse(localStorage.getItem('agy.ui.v1') || '{}');
+  var th = u.theme || 'light';
+  var dark = th === 'dark' || (th === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  document.documentElement.dataset.fontScale = u.fontScale || 'medium';
+  document.documentElement.dataset.hideLeftMascot = u.showLeftMascot === false ? '1' : '0';
+  document.documentElement.dataset.hideComposerMascot = u.showComposerMascot === false ? '1' : '0';
+  document.documentElement.dataset.floatingComposer = u.floatingComposer === false ? '0' : '1';
+  var ct = Number(u.composerTransparency);
+  if (!isFinite(ct)) ct = 0.58;
+  ct = Math.round(Math.min(1, Math.max(0, ct)) * 100) / 100;
+  document.documentElement.style.setProperty('--composer-bg-alpha', String(Math.max(0, Math.min(1, +(1 - ct).toFixed(3)))));
+  document.documentElement.style.setProperty('--composer-bg-alpha-dark', String(ct >= 1 ? 0 : Math.min(1, Math.max(0, +((1 - ct) * 1.0476).toFixed(3)))));
+  document.documentElement.style.setProperty('--composer-blur', Math.max(0, +((1 - ct) * 9.52).toFixed(2)) + 'px');
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.content = dark ? '#121212' : '#ffffff';
+  var acc = JSON.parse(localStorage.getItem('agy.accountSnapshot.v1') || '{}');
+  if (acc && (acc.name || acc.plan || acc.avatar || acc.loggedOut)) {
+    var an = document.getElementById('acctName');
+    var ap = document.getElementById('acctPlan');
+    var av = document.getElementById('ava');
+    var dispName = acc.loggedOut ? '未登录 (点击登录)' : (acc.name || '用户');
+    if (an) an.textContent = dispName;
+    if (ap) {
+      var rawPlan = String(acc.plan || '').trim();
+      var badge = acc.loggedOut ? '未登录' : (rawPlan || 'AI Pro');
+      if (!acc.loggedOut && rawPlan) {
+        if (/ultra/i.test(rawPlan) && /20x/i.test(rawPlan)) badge = 'AI Ultra 20x';
+        else if (/ultra/i.test(rawPlan) && /5x/i.test(rawPlan)) badge = 'AI Ultra 5x';
+        else if (/ultra/i.test(rawPlan)) badge = 'AI Ultra';
+        else if (/pro/i.test(rawPlan)) badge = 'AI Pro';
+        else if (/plus/i.test(rawPlan)) badge = 'AI Plus';
+        else if (/free/i.test(rawPlan)) badge = 'AI Free';
+        else if (/enterprise/i.test(rawPlan)) badge = 'Enterprise';
+      }
+      ap.textContent = badge;
+    }
+    if (av) {
+      av.textContent = String(acc.name || '用').trim().slice(0, 1) || '用';
+      if (acc.avatar) {
+        var img = document.createElement('img');
+        img.alt = '';
+        img.referrerPolicy = 'no-referrer';
+        img.src = acc.avatar;
+        av.appendChild(img);
+      }
+    }
+  }
+} catch (e) {}
+</script>
+<script src="/dsh-icons.js?v=20261205-v228"></script>
+<script src="/dsh-i18n.js?v=20261203-v190"></script>
+<script src="/dsh-settings.js?v=20261206-v235"></script>
+<script src="/dsh-core.js?v=20261206-v236"></script>
+<script src="/dsh-markdown.js?v=20261206-v235"></script>
+<script src="/dsh-sidebar.js?v=20261206-v233"></script>
+<script src="/dsh-turn-render.js?v=20261206-v236"></script>
+<script src="/dsh-tools-ask.js?v=20261206-v235"></script>
+<script src="/dsh-media-preview.js?v=20261206-v236"></script>
+<script src="/dsh-composer.js?v=20261206-v236"></script>
+<script src="/dsh-gemini-browser.js?v=20261205-v227"></script>
+<script src="/dsh-right-panel.js?v=20261206-v236"></script>
+<script src="/dsh-subagents.js?v=20261206-v236"></script>
+<script src="/dsh-account-quota.js?v=20261206-v235"></script>
+<script src="/dsh-search-quote.js?v=20261206-v236"></script>
+<script src="/dsh-ambience.js?v=20261205-v232"></script>
+<script src="/dsh-auth.js?v=20261205-v225"></script>
+<script src="/dsh.js?v=20261206-v235"></script>
+</body>
+</html>

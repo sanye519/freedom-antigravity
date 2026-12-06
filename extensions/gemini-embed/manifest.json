@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Freedom Antigravity · Gemini 内嵌",
+  "version": "1.5.4",
+  "description": "让 Gemini 官网直接显示在 Freedom Antigravity 的中央快捷弹窗中。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "declarativeNetRequestWithHostAccess",
+    "contentSettings"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://accounts.google.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "gemini_embed_headers",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:7791/*",
+        "http://localhost:7791/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["gemini.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

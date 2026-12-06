@@ -1,0 +1,29 @@
+{
+  "name": "freedom-antigravity",
+  "version": "1.6.0",
+  "description": "Freedom Antigravity —— Google Antigravity CLI 的本地 ACP 网关与增强桌面 / 独立手机 PWA 工作台",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "antigravity",
+    "acp",
+    "ai-agent",
+    "workbench",
+    "pwa",
+    "mcp",
+    "swarm",
+    "subagent"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "2.9.1",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2"
+  }
+}

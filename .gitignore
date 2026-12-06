@@ -1,0 +1,26 @@
+node_modules/
+logs/
+data/
+_pv/
+__pycache__/
+*.pyc
+extensions/*/_metadata/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local diagnostics and machine-only launch helpers
+_agy_token.txt
+_effort_result.txt
+_usage_out.txt
+_probe*
+_patch*
+_fix_*
+launch.vbs
+data.bak-*/
+promo/

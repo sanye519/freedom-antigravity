@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Antigravity">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Freedom Antigravity</title>
+<link rel="manifest" href="/m.webmanifest?v=3">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261205-v223">
+<link rel="stylesheet" href="/m.css?v=20261206-m6">
+<script>
+(() => {
+  try {
+    const ui = JSON.parse(localStorage.getItem('agy.ui.v1') || '{}');
+    const dark = ui.theme ? ui.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const t = dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    document.documentElement.style.colorScheme = t;
+    document.documentElement.dataset.fontScale = ui.fontScale || 'medium';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0b0b0c' : '#ffffff');
+  } catch {}
+})();
+</script>
+</head>
+<body>
+<script id="workspaceBootstrap" type="application/json">{}</script>
+
+<div id="mAuthGate" class="m-auth-gate" hidden>
+  <button type="button" id="mAuthThemeBtn" class="m-icon-btn m-auth-theme" title="切换黑白外观" aria-label="切换黑白外观"></button>
+  <div class="m-auth-card">
+    <div class="m-auth-logo" aria-hidden="true">
+      <span class="m-orbit-ring"></span>
+      <span class="m-orbit-core"></span>
+    </div>
+    <h1 class="m-auth-title"><span>Freedom</span> <span class="m-accent">Antigravity</span></h1>
+    <form id="mAuthForm" class="m-auth-form" autocomplete="off">
+      <div class="m-auth-input-wrap">
+        <input id="mAuthPassInput" class="m-auth-input" type="password" placeholder="访问口令" autocomplete="current-password" spellcheck="false" aria-label="访问口令" />
+        <button type="button" id="mAuthEyeBtn" class="m-auth-eye" hidden aria-label="显示口令"></button>
+      </div>
+      <div id="mAuthErr" class="m-auth-err" hidden></div>
+      <button type="submit" id="mAuthSubmitBtn" class="m-btn-primary m-auth-submit">解锁</button>
+    </form>
+  </div>
+</div>
+
+<div id="mApp" class="m-app">
+  <header class="m-topbar">
+    <button type="button" id="mDrawerBtn" class="m-icon-btn" aria-label="会话列表"></button>
+    <button type="button" id="mTitleBtn" class="m-title-btn">
+      <span id="mStatusDot" class="m-status-dot"></span>
+      <span class="m-title-meta">
+        <span id="mTitleText" class="m-title-text">新会话</span>
+        <span id="mWsTag" class="m-ws-tag">默认工作区</span>
+      </span>
+    </button>
+    <div class="m-top-actions">
+      <button type="button" id="mSearchBtn" class="m-icon-btn" aria-label="搜索消息"></button>
+      <button type="button" id="mQuotaBtn" class="m-ring-btn" aria-label="上下文与额度">
+        <svg viewBox="0 0 24 24" class="m-ctx-svg" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" class="m-ctx-track"></circle>
+          <circle cx="12" cy="12" r="9" id="mCtxArc" class="m-ctx-arc"></circle>
+        </svg>
+        <span id="mCtxPct" class="m-ctx-pct">0%</span>
+      </button>
+      <button type="button" id="mGeminiBtn" class="m-icon-btn" aria-label="Gemini 网页版"></button>
+      <button type="button" id="mSettingsBtn" class="m-icon-btn" aria-label="设置"></button>
+    </div>
+  </header>
+
+  <nav class="m-view-tabs" id="mViewTabs" aria-label="工作视图">
+    <button type="button" class="m-vtab on" data-view="chat">对话</button>
+    <button type="button" class="m-vtab" data-view="files">文件</button>
+    <button type="button" class="m-vtab" data-view="browser">现场<span id="mBrowserDot" class="m-vtab-dot" hidden></span></button>
+    <button type="button" class="m-vtab" data-view="agents">协作<span id="mAgentsDot" class="m-vtab-dot" hidden></span></button>
+    <button type="button" class="m-vtab" data-view="sidechat">快问</button>
+  </nav>
+
+  <div id="mSearchBar" class="m-search-bar" hidden>
+    <input id="mSearchInput" class="m-search-input" type="search" placeholder="搜索当前会话消息与工具输出…" autocomplete="off" />
+    <span id="mSearchCount" class="m-search-count"></span>
+    <button type="button" id="mSearchPrev" class="m-mini-btn" aria-label="上一条">↑</button>
+    <button type="button" id="mSearchNext" class="m-mini-btn" aria-label="下一条">↓</button>
+    <button type="button" id="mSearchClose" class="m-mini-btn" aria-label="关闭搜索">×</button>
+  </div>
+
+  <main class="m-stage">
+    <section id="mViewChat" class="m-view m-view-chat on">
+      <div id="mChatScroll" class="m-chat-scroll">
+        <div id="mEmptyHero" class="m-empty-hero">
+          <div class="m-hero-mark">Freedom <span>Antigravity</span></div>
+          <div id="mHeroWs" class="m-hero-ws"></div>
+          <div class="m-hero-chips" id="mHeroQuick"></div>
+        </div>
+        <div id="mLoadMoreWrap" class="m-load-more-wrap" hidden>
+          <button type="button" id="mLoadEarlierBtn" class="m-chip-btn">加载更早对话</button>
+          <button type="button" id="mLoadAllBtn" class="m-chip-btn">展开全部</button>
+        </div>
+        <div id="mThread" class="m-thread"></div>
+        <div id="mLiveStatus" class="m-live-status" hidden>
+          <span class="m-live-dot"></span>
+          <span id="mLiveLabel" class="m-live-label">思考中…</span>
+          <span id="mLiveElapsed" class="m-live-elapsed"></span>
+        </div>
+      </div>
+
+      <div id="mAskDock" class="m-ask-dock" hidden></div>
+
+      <div id="mQueueBar" class="m-queue-bar" hidden></div>
+
+      <div id="mPickPopup" class="m-pick-popup" hidden></div>
+
+      <footer class="m-composer" id="mComposer">
+        <div id="mAttChips" class="m-att-chips" hidden></div>
+        <div class="m-input-row">
+          <textarea id="mPrompt" class="m-prompt" rows="1" placeholder="输入消息，或 / 命令、@ 引用…"></textarea>
+        </div>
+        <div class="m-tool-row">
+          <div class="m-tool-left">
+            <input type="file" id="mFileInput" multiple hidden />
+            <button type="button" id="mAttachBtn" class="m-pill-ico" aria-label="上传附件"></button>
+            <button type="button" id="mModeBtn" class="m-pill-btn">全自动</button>
+            <button type="button" id="mWorkModeBtn" class="m-pill-btn">普通</button>
+          </div>
+          <div class="m-tool-right">
+            <button type="button" id="mModelBtn" class="m-model-btn">
+              <span id="mModelName" class="m-model-name">选择模型</span>
+              <span id="mEffortBadge" class="m-effort-badge" hidden></span>
+            </button>
+            <button type="button" id="mSendBtn" class="m-send-btn" aria-label="发送"></button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <section id="mViewFiles" class="m-view m-view-sub" hidden></section>
+    <section id="mViewBrowser" class="m-view m-view-sub" hidden></section>
+    <section id="mViewAgents" class="m-view m-view-sub" hidden></section>
+    <section id="mViewSidechat" class="m-view m-view-sub" hidden></section>
+  </main>
+</div>
+
+<div id="mDrawerBackdrop" class="m-backdrop" hidden></div>
+<aside id="mDrawer" class="m-drawer" hidden aria-label="工作区与会话">
+  <div class="m-drawer-head">
+    <span class="m-drawer-brand">Freedom <span>Antigravity</span></span>
+    <div class="m-drawer-head-acts">
+      <button type="button" id="mNewSessionBtn" class="m-btn-sm m-btn-primary">+ 新会话</button>
+      <button type="button" id="mDrawerCloseBtn" class="m-icon-btn" aria-label="关闭"></button>
+    </div>
+  </div>
+  <div class="m-drawer-search-wrap">
+    <input id="mDrawerSearch" class="m-drawer-search" type="search" placeholder="筛选工作区或会话标题…" autocomplete="off" />
+  </div>
+  <div id="mDrawerBody" class="m-drawer-body"></div>
+  <div class="m-drawer-foot">
+    <button type="button" id="mDesktopSwitchBtn" class="m-link-btn">切换桌面完整版</button>
+    <span id="mPwaInstallHint" class="m-pwa-hint" hidden></span>
+    <button type="button" id="mPwaInstallBtn" class="m-chip-btn" hidden>安装到桌面</button>
+  </div>
+</aside>
+
+<div id="mSheetBackdrop" class="m-backdrop" hidden></div>
+<section id="mSheet" class="m-sheet" hidden role="dialog" aria-modal="true">
+  <div class="m-sheet-handle"><span></span></div>
+  <div class="m-sheet-head">
+    <h2 id="mSheetTitle" class="m-sheet-title"></h2>
+    <button type="button" id="mSheetClose" class="m-icon-btn" aria-label="关闭"></button>
+  </div>
+  <div id="mSheetBody" class="m-sheet-body"></div>
+</section>
+
+<div id="mPreviewModal" class="m-preview-modal" hidden>
+  <header class="m-preview-head">
+    <span id="mPreviewTitle" class="m-preview-title">预览</span>
+    <div class="m-preview-acts">
+      <a id="mPreviewDownload" class="m-chip-btn" download hidden>下载</a>
+      <button type="button" id="mPreviewClose" class="m-icon-btn" aria-label="关闭预览"></button>
+    </div>
+  </header>
+  <div id="mPreviewBody" class="m-preview-body"></div>
+</div>
+
+<div id="mToast" class="m-toast" hidden></div>
+
+<script src="/dsh-icons.js?v=20261205-v228"></script>
+<script src="/dsh-i18n.js?v=20261203-v190"></script>
+<script src="/m-core.js?v=20261206-m6"></script>
+<script src="/dsh-markdown.js?v=20261206-m5"></script>
+<script src="/m-chat.js?v=20261206-m6"></script>
+<script src="/m-views.js?v=20261206-m6"></script>
+</body>
+</html>

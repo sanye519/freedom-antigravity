@@ -1,0 +1,69 @@
+/* Only applies inside the embedded Gemini frame. */
+html[data-agy-theme="dark"] {
+  color-scheme: dark;
+  --mat-sys-background: #131314;
+  --mat-sys-surface: #131314;
+  --mat-sys-surface-container: #1e1f20;
+  --mat-sys-surface-container-low: #1b1c1d;
+  --mat-sys-surface-container-high: #282a2c;
+  --mat-sys-on-surface: #e3e3e3;
+  --mat-sys-on-surface-variant: #c4c7c5;
+  --md-sys-color-background: #131314;
+  --md-sys-color-surface: #131314;
+  --md-sys-color-surface-container: #1e1f20;
+  --md-sys-color-on-surface: #e3e3e3;
+  --gem-sys-color--surface: #131314;
+  --gem-sys-color--surface-container: #1e1f20;
+  --gem-sys-color--surface-container-low: #1b1c1d;
+  --gem-sys-color--surface-container-high: #282a2c;
+  --gem-sys-color--on-surface: #e3e3e3;
+  --gem-sys-color--on-surface-variant: #c4c7c5;
+}
+html[data-agy-theme="dark"] body,
+html[data-agy-theme="dark"] .chat-window,
+html[data-agy-theme="dark"] .conversation-container,
+html[data-agy-theme="dark"] main {
+  background: #131314 !important;
+  background-color: #131314 !important;
+  color: #e3e3e3 !important;
+}
+html[data-agy-theme="dark"] input-area-v2,
+html[data-agy-theme="dark"] .side-navigation,
+html[data-agy-theme="dark"] side-navigation {
+  background-color: #1e1f20 !important;
+  color: #e3e3e3 !important;
+}
+html[data-agy-theme="dark"] input-area-v2 {
+  border-radius: 32px;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .36), inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+html[data-agy-theme="dark"] .input-area,
+html[data-agy-theme="dark"] .input-area-container,
+html[data-agy-theme="dark"] .input-container,
+html[data-agy-theme="dark"] input-container,
+html[data-agy-theme="dark"] .text-input-field,
+html[data-agy-theme="dark"] .ql-editor {
+  background-color: transparent !important;
+  color: #e3e3e3 !important;
+}
+html[data-agy-theme="dark"] input,
+html[data-agy-theme="dark"] textarea,
+html[data-agy-theme="dark"] [contenteditable="true"] {
+  color: #e3e3e3;
+  caret-color: #e3e3e3;
+}
+html[data-agy-theme="light"] { color-scheme: light; }
+
+/* Hide Gemini zero-state prompt suggestions & notebook/extra sidebar blocks cleanly */
+zero-state-prompts,
+intent-chips,
+suggested-prompts,
+suggestion-chips,
+prompt-suggestions,
+notebooks-section,
+notebook-list,
+[data-test-id*="zero-state-prompt"],
+[data-test-id*="suggestion-chip"],
+[data-test-id*="notebooks-section"] {
+  display: none !important;
+}

@@ -1,0 +1,45 @@
+{
+  "_comment": "可选 MCP 服务端自选配置模板。可在工作台「设置 -> 插件」逐条添加，或参考字段写入 data/settings.json 的 mcpServers 数组。",
+  "mcpServers": [
+    {
+      "name": "chrome-devtools",
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest",
+        "--slim"
+      ],
+      "enabled": true,
+      "_note": "浏览器操控与右侧实时投屏。日常推荐 --slim（3 工具 / ~320 tokens）；真机验收可用 `node tools/browser-mcp-mode.mjs verify` 切为 27 工具。"
+    },
+    {
+      "name": "playwright",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "enabled": false,
+      "_note": "备选浏览器自动化 MCP，按需开启。"
+    },
+    {
+      "name": "fetch",
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "enabled": false,
+      "_note": "可选网页抓取 MCP（需本机安装 uv）；自定义渠道已内置 fetch_url，可按需开启。"
+    },
+    {
+      "name": "context7",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "enabled": false,
+      "_note": "可选最新开源库文档检索 MCP，按需开启。"
+    }
+  ]
+}
