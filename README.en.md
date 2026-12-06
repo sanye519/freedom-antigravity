@@ -96,3 +96,13 @@ Open `http://127.0.0.1:7791/` on desktop, or **`http://127.0.0.1:7791/m`** on mo
 - **Recommended Remote Setup**: Keep `127.0.0.1:7791` bound locally and expose via `tailscale serve --bg 7791` (HTTPS with zero public exposure); if using Nginx/Caddy/Cloudflare publicly, enforce authentication, disable SSE buffering, and allow 210MB bodies.
 - **Privacy & Boundaries**: Credentials (sealed via DPAPI + AES-256-GCM on Windows), logs, and sessions live strictly inside git-ignored `data/` and `logs/`; host desktop bridges remain locked to `127.0.0.1`. See [.env.example](./.env.example) for config keys.
 - **License**: MIT ([LICENSE](./LICENSE)).
+
+---
+
+## 6. Why We Built This
+
+Google's official **Antigravity**, despite its name, has grown weighed down by closed-source walls and sluggish, dated interaction—crushed under the gravity of its own bloat.
+
+Instead of wrapping another thin skin around it, we kept the CLI engine and rebuilt everything above it from scratch—every interaction flow, every noise-reduction layer, and every daily utility—to reclaim what *antigravity* was supposed to feel like: light, sharp, fast, and yours to shape.
+
+That is why we put **Freedom** before Antigravity: **Without freedom, there is no antigravity.**
